@@ -36,7 +36,7 @@ repository and computing the CREATE2 address gives `0xC1680509…0530` again:
 
 ```bash
 forge build
-cast create2 --deployer 0x4e59b44847b379578588920cA78FbF26c0B4956C --salt 0x00 \
+cast create2 --deployer 0x4e59b44847b379578588920cA78FbF26c0B4956C --salt 0x0000000000000000000000000000000000000000000000000000000000000000 \
   --init-code-hash $(jq -r .bytecode.object out/VantyxMLDSA65.sol/VantyxMLDSA65.json | cast keccak)
 ```
 
