@@ -1,5 +1,7 @@
 # Vantyx contracts
 
+[![test](https://github.com/vantyx-dev/vantyx-contracts/actions/workflows/test.yml/badge.svg)](https://github.com/vantyx-dev/vantyx-contracts/actions/workflows/test.yml)
+
 The on-chain half of [Vantyx](https://vantyxvault.com): an offline, post-quantum vault on Robinhood Chain, with AI
 agents that can only spend what the vault allows. This repository is the contracts and their tests. The desktop app,
 the companion and the Rust core are in a private repository that [token holders can read](https://vantyxvault.com/holders/).
@@ -39,6 +41,8 @@ forge build
 cast create2 --deployer 0x4e59b44847b379578588920cA78FbF26c0B4956C --salt 0x0000000000000000000000000000000000000000000000000000000000000000 \
   --init-code-hash $(jq -r .bytecode.object out/VantyxMLDSA65.sol/VantyxMLDSA65.json | cast keccak)
 ```
+
+[CI](.github/workflows/test.yml) runs the tests and this check on every push.
 
 The demo
 vaults were deployed before the security review fixes in `VantyxVault` (see below); their verified source is on
