@@ -1,0 +1,17 @@
+name: test
+on: [push, pull_request]
+jobs:
+  forge:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Contract tests (signatures replayed from test/vectors)
+        run: forge test -vv
+      - name: VantyxMLDSA65 built from this source lands at the deployed address
+        run: |
+          forge build -q
+          H=$(jq -r .bytecode.object out/VantyxMLDSA65.sol/VantyxMLDSA65.json | cast keccak)
+          A=$(cast create2 --deployer 0x4e59b44847b379578588920cA78FbF26c0B4956C --salt 0x0000000000000000000000000000000000000000000000000000000000000000 --init-code-hash $H | head -1 | awk '{print $1}')
+          echo "computed: $A"
+          [ "$A" = "0xC1680509D97f5BAc8e00b6C67391FF95334f0530" ]
