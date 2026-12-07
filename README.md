@@ -32,7 +32,15 @@ so a proof works once, for one vault, on one network. The owner picks the mode:
 | VantyxVault, demo vaults on Robinhood Chain, Ethereum, Base, Arbitrum, OP Mainnet, BNB Chain, Polygon | [listed on the site](https://vantyxvault.com/#check-offline) |
 
 `VantyxMLDSA65` has no constructor arguments, so its address follows from its bytecode alone: building this
-repository and computing the CREATE2 address gives `0xC1680509…0530` again (CI checks it on every push). The demo
+repository and computing the CREATE2 address gives `0xC1680509…0530` again:
+
+```bash
+forge build
+cast create2 --deployer 0x4e59b44847b379578588920cA78FbF26c0B4956C --salt 0x00 \
+  --init-code-hash $(jq -r .bytecode.object out/VantyxMLDSA65.sol/VantyxMLDSA65.json | cast keccak)
+```
+
+The demo
 vaults were deployed before the security review fixes in `VantyxVault` (see below); their verified source is on
 Sourcify. Vaults deployed with `vantyx-cli` 0.4.0 or later use the code here.
 
